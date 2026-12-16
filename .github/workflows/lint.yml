@@ -1,0 +1,29 @@
+name: Lint Tap
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  syntax:
+    name: Ruby syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Cask and Formula Ruby syntax
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(Casks/*.rb Formula/*.rb)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No .rb files found."
+            exit 0
+          fi
+          for f in "${files[@]}"; do
+            echo "Checking ${f}..."
+            ruby -c "${f}"
+          done
