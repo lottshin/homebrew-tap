@@ -1,9 +1,9 @@
 cask "profile-isolator" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "2.1.0"
-  sha256 arm:   "275913d373687f557a3ecc9414fe836632d285fdbbf93163074f30e71b2b38f7",
-         intel: "cf76db3c5f46234253dd1305856351b5d832e35ef266497e6c0e9bac39a835df"
+  version "2.2.0"
+  sha256 arm:   "a858fca68c1a8864027b85041554d12c5aca19525c9e2592722e571fe938ae7a",
+         intel: "5e38959008635d7d0e310c6cf1085bffb49c8a29de76a5e0665f1eda7d680e96"
 
   url "https://github.com/lottshin/profile-isolator/releases/download/v#{version}/ProfileIsolator-macos-#{arch}.dmg"
   name "Profile Isolator"
@@ -18,6 +18,7 @@ cask "profile-isolator" do
   depends_on :macos
 
   app "Profile Isolator.app"
+  binary "#{appdir}/Profile Isolator.app/Contents/MacOS/pi"
 
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Profile Isolator.app"]
