@@ -1,9 +1,9 @@
 cask "profile-isolator" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "2.0.2"
-  sha256 arm:   "38de0b0deb28a105bd6f8716945b9b8945ebde777905bd3197dfac9fd158b91a",
-         intel: "3cc8b80021b0add98be89cf8e3dc1ff838258f04bb016abd6ce5ba4ec1878f7f"
+  version "2.1.0"
+  sha256 arm:   "275913d373687f557a3ecc9414fe836632d285fdbbf93163074f30e71b2b38f7",
+         intel: "cf76db3c5f46234253dd1305856351b5d832e35ef266497e6c0e9bac39a835df"
 
   url "https://github.com/lottshin/profile-isolator/releases/download/v#{version}/ProfileIsolator-macos-#{arch}.dmg"
   name "Profile Isolator"
